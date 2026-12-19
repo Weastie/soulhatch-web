@@ -26,12 +26,12 @@ block content
         h2 Upcoming Events
         #events(style="margin-left: 20px")
           each event in events
-            details
+            details(open)
               summary [#{event.date}] #{event.title} #{event.time}
-              if event.description && event.description.length > 0
+              if (event.description && event.description.length > 0) || event.image
                 p= event.description
-              else if event.image
-                img(src=event.image style="width: 75%")
+                if event.image
+                  img(src=event.image style="width: 75%")
               else
                 p(style="font-style: italic") No additional information is available for this event yet.
 
